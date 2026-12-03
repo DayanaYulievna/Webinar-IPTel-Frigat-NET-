@@ -873,10 +873,24 @@ const TRACK=(function(){
 const SID=(()=>{try{let s=sessionStorage.getItem("sid");if(!s){s=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2));sessionStorage.setItem("sid",s)}return s}catch(e){return "no-storage"}})();
 let quizResult=null;
 
+/* Meta Pixel + Conversions API. Базовий код пікселя додається окремо (на хостингу), тут лише подія завершення реєстрації.
+   event_id однаковий у браузерній події та в серверній (CAPI зі скрипта), тому Meta не рахує її двічі. */
+function cookie(n){const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+let REG_EVENT_ID="";
+function newRegEvent(){REG_EVENT_ID=(window.crypto&&crypto.randomUUID?crypto.randomUUID():"ev-"+Date.now()+"-"+Math.random().toString(16).slice(2));return REG_EVENT_ID}
+function metaIds(){
+  let fbc=cookie("_fbc");
+  if(!fbc&&TRACK.fbclid)fbc="fb.1."+Date.now()+"."+TRACK.fbclid;
+  return {event_id:REG_EVENT_ID,fbp:cookie("_fbp"),fbc,ua:navigator.userAgent.slice(0,300)};
+}
+function trackRegistration(){
+  try{if(typeof window.fbq==="function")window.fbq("track","CompleteRegistration",{content_name:"Вебінар IPTel × Frigat NET",status:true},{eventID:REG_EVENT_ID})}catch(e){console.error(e)}
+}
+
 /* Повертає true, якщо заявку прийнято. Без formEndpoint працює як демо: нічого не відправляє, але пише попередження в консоль.
    У режимі "apps-script" відповідь прочитати неможливо (браузер блокує), тому успіхом вважається будь-яка відправка без помилки мережі. */
 async function sendLead(data,source){
-  const payload={...data,source,sid:SID,...TRACK,quiz:quizResult?quizResult.score+"/"+Q.length:"",page:location.href,sentAt:new Date().toISOString()};
+  const payload={...data,source,sid:SID,...TRACK,...metaIds(),quiz:quizResult?quizResult.score+"/"+Q.length:"",page:location.href,sentAt:new Date().toISOString()};
   if(!CONFIG.formEndpoint){console.warn("formEndpoint не налаштовано: дані НЕ збережено",payload);return true}
   try{
     if(CONFIG.endpointMode==="json"){
@@ -897,8 +911,10 @@ $("#form").addEventListener("submit",async e=>{
   if(!f.checkValidity()){f.reportValidity();return}
   const data=Object.fromEntries(new FormData(f));
   const btn=f.querySelector("button[type=submit]");setErr(f,"");busy(btn,true);
+  newRegEvent();
   const ok=await sendLead(data,"form");
   if(!ok){busy(btn,false);setErr(f,ERR);return}
+  trackRegistration();
   $("#formBody").innerHTML=`<div class="th"><div class="ok">✓</div><h3>Ви в списку!</h3><p>Посилання на ефір надішлемо на ${esc(data.email)}. До зустрічі ${$("#dateLabel").textContent}!</p></div>`;
 });
 
@@ -921,8 +937,10 @@ function bindBook(){
     if(!f.checkValidity()){f.reportValidity();return}
     const data=Object.fromEntries(new FormData(f));
     const btn=f.querySelector("button[type=submit]");setErr(f,"");busy(btn,true);
+    newRegEvent();
     const ok=await sendLead(data,"modal");
     if(!ok){busy(btn,false);setErr(f,ERR);return}
+    trackRegistration();
     bookBody.innerHTML=`<div class="th"><div class="ok">✓</div><h3>Місце заброньовано!</h3><p>Посилання на ефір надішлемо на вашу пошту. До зустрічі ${$("#dateLabel").textContent} о ${timeStr}.</p><button class="btn" type="button" id="bookBack" style="margin-top:20px">Продовжити перегляд сайту</button></div>`;
     $("#bookBack").onclick=done;
     closeT=setTimeout(done,3500);

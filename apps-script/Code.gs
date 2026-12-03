@@ -9,6 +9,9 @@
  *   BITRIX_WEBHOOK       адреса вхідного вебхука, наприклад https://портал.bitrix24.ua/rest/1/код/   (обов'язково)
  *   BITRIX_ASSIGNED_ID   id відповідального (Олексій Гордєєв). Без нього лид створиться без відповідального
  *   BITRIX_SOURCE_NAME   назва джерела як у Bitrix24 (за замовчуванням SOURCE_NAME нижче). Скрипт сам знаходить його код
+ *   META_PIXEL_ID        id пікселя Meta (для Conversions API, необов'язково)
+ *   META_CAPI_TOKEN      токен доступу Conversions API з Events Manager (секрет!)
+ *   META_TEST_CODE       код з вкладки «Тестування подій» (лише на час тесту, потім видалити)
  *   BITRIX_STAGE_NAME    назва етапу лида (за замовчуванням STAGE_NAME нижче); BITRIX_STATUS_ID задає код етапу напряму
  *   BITRIX_SOURCE_ID     код джерела, якщо хочете задати його напряму (має пріоритет над назвою)
  */
@@ -27,7 +30,7 @@ const SHEET_QUIZ = "Міні-тест";
 
 const FORM_HEADERS = ["Час", "Джерело", "Ім'я", "Телефон", "Email", "Ким працює", "Сфера бізнесу", "Запитання до спікерів",
   "Бал міні-тесту", "Сесія", "Сторінка", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid",
-  "Звідки прийшов", "Bitrix24"];
+  "Звідки прийшов", "Bitrix24", "Meta CAPI"];
 const BITRIX_COL = FORM_HEADERS.indexOf("Bitrix24") + 1; // номер колонки, 1-based
 
 const QUIZ_HEADERS = ["Час", "Сесія", "Бал", "Результат", "1. Скільки дзвінків без відповіді", "2. Дзвінки потрапляють у CRM",
@@ -57,7 +60,7 @@ function doPost(e) {
           now, clean(d.source), clean(d.name), asText(d.phone), clean(d.email), clean(d.role), clean(d.industry),
           clean(d.question), clean(d.quiz), clean(d.sid), clean(d.page),
           clean(d.utm_source), clean(d.utm_medium), clean(d.utm_campaign), clean(d.utm_term), clean(d.utm_content),
-          clean(d.gclid), clean(d.fbclid), clean(d.ref), ""
+          clean(d.gclid), clean(d.fbclid), clean(d.ref), "", ""
         ]);
         rowNum = sh.getLastRow();
       });
@@ -65,6 +68,7 @@ function doPost(e) {
       // Bitrix24: помилка тут не повинна втратити заявку, вона вже в таблиці
       const status = sendToBitrix(d);
       sh.getRange(rowNum, BITRIX_COL).setValue(status);
+      sh.getRange(rowNum, BITRIX_COL + 1).setValue(sendToMeta(d));
 
       if (NOTIFY_EMAIL) {
         try {
@@ -252,6 +256,58 @@ function checkBitrix() {
     const u = bx(hook, "user.get", { ID: id });
     Logger.log("Відповідальний: " + (u && u[0] ? u[0].NAME + " " + u[0].LAST_NAME : "користувача з id " + id + " не знайдено"));
   } catch (err) { Logger.log("Не вдалося перевірити відповідального: " + safe(err, hook)); }
+}
+
+/* ===================== Meta Conversions API ===================== */
+
+// Серверна подія CompleteRegistration. event_id збігається з браузерним, тому Meta об'єднує їх в одну.
+// Повертає короткий статус для колонки «Meta CAPI». Ніколи не кидає помилку.
+function sendToMeta(d) {
+  const props = PropertiesService.getScriptProperties();
+  const pixel = props.getProperty("META_PIXEL_ID");
+  const token = props.getProperty("META_CAPI_TOKEN");
+  if (!pixel || !token) return "CAPI не налаштовано";
+  try {
+    const user = {};
+    const email = str(d.email).toLowerCase();
+    const phone = normalizePhone(d.phone).replace(/\D/g, "");
+    const first = str(d.name).split(/\s+/)[0].toLowerCase();
+    if (email) user.em = [sha256(email)];
+    if (phone) user.ph = [sha256(phone)];
+    if (first) user.fn = [sha256(first)];
+    if (str(d.sid)) user.external_id = [sha256(str(d.sid))];
+    if (str(d.fbp)) user.fbp = str(d.fbp);
+    if (str(d.fbc)) user.fbc = str(d.fbc);
+    if (str(d.ua)) user.client_user_agent = str(d.ua);
+    const event = {
+      event_name: "CompleteRegistration",
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: str(d.event_id) || undefined,
+      action_source: "website",
+      event_source_url: str(d.page).split("#")[0],
+      user_data: user,
+      custom_data: { content_name: "Вебінар IPTel × Frigat NET", status: true }
+    };
+    const body = { data: [event] };
+    const test = props.getProperty("META_TEST_CODE");
+    if (test) body.test_event_code = test;
+    const resp = UrlFetchApp.fetch("https://graph.facebook.com/v21.0/" + encodeURIComponent(pixel) + "/events?access_token=" + encodeURIComponent(token), {
+      method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true
+    });
+    const code = resp.getResponseCode();
+    let j = {};
+    try { j = JSON.parse(resp.getContentText()); } catch (e) { /* не JSON */ }
+    if (code >= 400 || j.error) return "ПОМИЛКА: " + String((j.error && j.error.message) || "HTTP " + code).replace(token, "***").slice(0, 200);
+    return "OK: подій прийнято " + (j.events_received || 0) + (test ? " (тестовий режим)" : "") + (event.event_id ? "" : " (без event_id)");
+  } catch (err) {
+    return "ПОМИЛКА: " + String(err && err.message ? err.message : err).replace(token, "***").slice(0, 200);
+  }
+}
+
+// SHA-256 у шістнадцятковому вигляді, як вимагає Meta
+function sha256(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(function (b) { return ("0" + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2); }).join("");
 }
 
 /* ===================== допоміжне ===================== */
