@@ -446,7 +446,7 @@ section[id]{scroll-margin-top:56px}
     </div>
     <aside class="evc" aria-label="Дата і час вебінару">
       <div class="evh">Коли</div>
-      <div class="evd"><b id="dateLabel">10 грудня</b><span><span class="tm">16:00</span> за Києвом</span></div>
+      <div class="evd"><b id="dateLabel">17 грудня</b><span><span class="tm">16:00</span> за Києвом</span></div>
       <ul class="evl"><li>Безкоштовно</li><li>Онлайн. Посилання на ефір надішлемо на вашу пошту</li><li>Реальні приклади та відповіді на запитання</li></ul>
       <div class="evh" style="margin-bottom:10px">До початку</div>
       <div class="cd" role="timer" aria-label="Відлік до вебінару">
@@ -625,7 +625,7 @@ section[id]{scroll-margin-top:56px}
       <div class="lab" style="margin-bottom:10px">Бронювання місця</div>
       <h3 id="bookT">Забронюйте місце на вебінарі</h3>
       <p class="sub">Посилання на ефір надішлемо на вашу пошту.</p>
-      <div class="when"><div class="chip">📅 <b class="dl">10 грудня</b></div><div class="chip">🕓 <b class="tm">16:00</b> Київ</div><div class="chip">💻 онлайн</div></div>
+      <div class="when"><div class="chip">📅 <b class="dl">17 грудня</b></div><div class="chip">🕓 <b class="tm">16:00</b> Київ</div><div class="chip">💻 онлайн</div></div>
       <form id="bookForm" novalidate>
         <label for="bn">Ім'я</label><input id="bn" name="name" placeholder="Як до вас звертатися" required autocomplete="name">
         <label for="bp">Телефон</label><input id="bp" name="phone" type="tel" placeholder="+380 __ ___ __ __" required autocomplete="tel" inputmode="tel" pattern="[0-9+ \-\(\)]{9,20}" title="Телефон, наприклад +380 67 123 45 67">
@@ -648,7 +648,7 @@ section[id]{scroll-margin-top:56px}
 
 <script>
 const CONFIG = {
-  webinarDate: "2026-12-10T16:00:00+02:00",   // дата та час вебінару (10 грудня обговорювали орієнтовно, час уточнити)
+  webinarDate: "2026-12-17T16:00:00+02:00",   // дата та час вебінару: 17 грудня, 16:00 за Києвом
   formEndpoint: "https://script.google.com/macros/s/AKfycbx6UFnty7bVkk95PzaDUudrBysgSiZ_eufNjRyDSmg79IlIPKBbkCgGwIPV0p2kw40KUA/exec",   // веб-застосунок Google Apps Script, див. apps-script/README.md
   endpointMode: "apps-script"                 // "apps-script" (Google Таблиця) або "json" (Formspree тощо)
 };
@@ -863,7 +863,7 @@ const TRACK=(function(){
   try{s=JSON.parse(localStorage.getItem("trk")||"{}")}catch(e){}
   if(s.t&&Date.now()-s.t>30*864e5)s={};
   const q=new URLSearchParams(location.search),fresh={};
-  KEYS.forEach(k=>{const v=q.get(k);if(v)fresh[k]=v.slice(0,200)});
+  KEYS.forEach(k=>{const v=(q.get(k)||"").replace(/[\u200b-\u200f\u2060\ufeff]/g,"").trim();if(v)fresh[k]=v.slice(0,200)});
   if(Object.keys(fresh).length)s={...fresh,ref:(document.referrer||"").slice(0,300),t:Date.now()};
   else if(!s.t)s={ref:(document.referrer||"").slice(0,300),t:Date.now()};
   try{localStorage.setItem("trk",JSON.stringify(s))}catch(e){}
