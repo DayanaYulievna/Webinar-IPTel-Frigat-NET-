@@ -22,14 +22,14 @@
   .wrap,.baubles,footer{position:relative;z-index:1}
 
   /* ---- baubles ---- */
-  .baubles{position:absolute;top:0;left:0;right:0;height:230px;z-index:1;pointer-events:none;overflow:hidden}
+  .baubles{position:absolute;top:0;left:0;right:0;height:240px;z-index:1;pointer-events:none;overflow:hidden}
   .bb{position:absolute;top:0;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
   .bb::before{content:"";position:absolute;left:50%;top:0;width:1px;height:var(--len);background:rgba(255,255,255,.45)}
-  .bb svg{position:absolute;left:50%;top:var(--len);width:var(--sz);height:calc(var(--sz)*1.12);margin-left:calc(var(--sz)/-2);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+  .bb svg{position:absolute;left:50%;top:var(--len);width:var(--sz);height:calc(var(--sz)*1.15);margin-left:calc(var(--sz)/-2);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
   @keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
 
   /* ---- hero ---- */
-  .hero{padding:190px 0 40px}
+  .hero{padding:215px 0 40px}
   .brands{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;margin:0 0 30px}
   .brands .sep{width:1px;height:30px;background:rgba(255,255,255,.3)}
   .brands .v{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f1c4f4;letter-spacing:.5px;font-size:24px}
@@ -59,7 +59,7 @@
   .ok{display:none;text-align:center;padding:10px 0}
   .ok h2{color:var(--blue)}
   footer{text-align:center;color:#9fb2e6;font-size:13px;padding-bottom:30px}
-  @media(max-width:520px){.hero{padding-top:170px}.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
+  @media(max-width:520px){.hero{padding-top:185px}.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
   @media(prefers-reduced-motion:reduce){.bb{animation:none}}
 </style>
 </head>
@@ -118,30 +118,52 @@
 <footer>Frigat NET × Projekt V · З наступаючим Новим роком! ✨</footer>
 
 <script>
-// Новорічні кульки з іконками про маркетинг та IT
+// Новорічні кульки з іконками про маркетинг, CRM та IT
 (function(){
   var I={
     chart:'<polyline points="3,17 9,11 13,15 21,7"/><polyline points="15,7 21,7 21,13"/>',
     code:'<polyline points="8,7 3,12 8,17"/><polyline points="16,7 21,12 16,17"/><line x1="14" y1="5" x2="10" y2="19"/>',
     at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
     target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
-    mega:'<path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
-    bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-    funnel:'<path d="M3 4h18l-7 8v7l-4 2v-9z"/>'
+    funnel:'<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
+    crm:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1a5 5 0 0 1 10 0v1"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a4.2 4.2 0 0 1 5 4.1V20"/>',
+    db:'<ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/><path d="M5 11.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    pie:'<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.6"/>'
   };
-  var items=[['#ff4d6d','chart',8,60,56],['#1f6bff','code',22,110,64],['#f5b82e','at',37,40,54],['#19b88a','target',53,95,60],
-             ['#8b5cf6','mega',68,55,58],['#ff7a45','funnel',82,115,62],['#2fb7e8','bolt',94,50,52]];
-  var box=document.getElementById('baubles'),narrow=innerWidth<520,n=0;
+  function hex(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function mix(h,t,to){var c=hex(h);return 'rgb('+c.map(function(v){return Math.round(v+(to-v)*t)}).join(',')+')'}
+  // [колір, іконка, позиція %, довжина нитки, розмір, оздоблення]
+  var items=[['#c8102e','chart',7,55,74,'glossy'],['#1b4fd6','code',20,115,82,'glossy'],['#d9a21b','at',33,45,72,'glitter'],
+             ['#0f9d74','target',46,100,80,'glossy'],['#7c3aed','crm',59,50,74,'matte'],['#cfd8e6','funnel',72,110,82,'glossy'],
+             ['#e0457b','db',84,45,72,'glitter'],['#1b6fd6','pie',94,95,70,'matte']];
+  var box=document.getElementById('baubles'),narrow=innerWidth<520,n=0,seed=7;
+  function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
   items.forEach(function(it,i){
     if(narrow&&i%2===1)return;
-    var c=it[0],id='g'+(n++),sz=narrow?Math.round(it[4]*.85):it[4];
+    var c=it[0],id='g'+(n++),sz=narrow?Math.round(it[4]*.8):it[4],fin=it[5],light=c==='#cfd8e6',ic=light?'#1b3a8f':'#fff';
     var d=document.createElement('div');d.className='bb';
-    d.style.left=it[2]+'%';d.style.setProperty('--len',it[3]+'px');d.style.setProperty('--sz',sz+'px');d.style.animationDelay=(-i*.8)+'s';
-    d.innerHTML='<svg viewBox="0 0 64 72"><defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".75"/></radialGradient></defs>'+
-      '<rect x="25" y="0" width="14" height="10" rx="2" fill="#e8c36a"/><rect x="22" y="8" width="20" height="5" rx="2" fill="#c99a2e"/>'+
-      '<circle cx="32" cy="42" r="28" fill="url(#'+id+')"/><circle cx="32" cy="42" r="28" fill="none" stroke="#000" stroke-opacity=".12"/>'+
-      '<g transform="translate(18 28) scale(1.17)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[it[1]]+'</g>'+
-      '<ellipse cx="22" cy="26" rx="6" ry="3.5" fill="#fff" fill-opacity=".45" transform="rotate(-35 22 26)"/></svg>';
+    d.style.left=it[2]+'%';d.style.setProperty('--len',it[3]+'px');d.style.setProperty('--sz',sz+'px');d.style.animationDelay=(-i*.9)+'s';
+    var spec=fin==='matte'?.35:.9, glit='';
+    if(fin==='glitter'){for(var k=0;k<70;k++){var a=rnd()*6.283,r=Math.sqrt(rnd())*33;glit+='<circle cx="'+(40+Math.cos(a)*r).toFixed(1)+'" cy="'+(56+Math.sin(a)*r).toFixed(1)+'" r="'+(0.4+rnd()*0.9).toFixed(2)+'" fill="#fff" opacity="'+(0.3+rnd()*0.7).toFixed(2)+'"/>'}}
+    d.innerHTML='<svg viewBox="0 0 80 92"><defs>'+
+      '<radialGradient id="'+id+'b" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="'+mix(c,.55,255)+'"/><stop offset=".3" stop-color="'+c+'"/><stop offset=".8" stop-color="'+mix(c,.4,0)+'"/><stop offset="1" stop-color="'+mix(c,.65,0)+'"/></radialGradient>'+
+      '<radialGradient id="'+id+'r" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>'+
+      '<radialGradient id="'+id+'u" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="'+mix(c,.6,255)+'" stop-opacity=".7"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="'+id+'m" x1="0" x2="1"><stop offset="0" stop-color="#9a7421"/><stop offset=".35" stop-color="#f6df93"/><stop offset=".6" stop-color="#d4a73d"/><stop offset="1" stop-color="#8a6419"/></linearGradient>'+
+      '<radialGradient id="'+id+'s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="'+spec+'"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+      '<clipPath id="'+id+'c"><circle cx="40" cy="56" r="34"/></clipPath>'+
+      '<filter id="'+id+'f" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#000" flood-opacity=".45"/></filter></defs>'+
+      '<circle cx="40" cy="4" r="3" fill="none" stroke="#c9a23c" stroke-width="1.2"/>'+
+      '<rect x="31" y="6" width="18" height="10" rx="2" fill="url(#'+id+'m)"/>'+
+      '<g stroke="#7b5a14" stroke-opacity=".5" stroke-width=".6"><line x1="35" y1="7" x2="35" y2="15"/><line x1="40" y1="7" x2="40" y2="15"/><line x1="45" y1="7" x2="45" y2="15"/></g>'+
+      '<rect x="28" y="14" width="24" height="6" rx="3" fill="url(#'+id+'m)"/>'+
+      '<circle cx="40" cy="56" r="34" fill="url(#'+id+'b)"/>'+
+      '<g clip-path="url(#'+id+'c)">'+glit+'<ellipse cx="44" cy="88" rx="26" ry="10" fill="url(#'+id+'u)"/></g>'+
+      '<circle cx="40" cy="56" r="34" fill="url(#'+id+'r)"/>'+
+      '<g transform="translate(26 42) scale(1.17)" fill="none" stroke="'+ic+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#'+id+'f)">'+I[it[1]]+'</g>'+
+      '<ellipse cx="29" cy="37" rx="12" ry="7" fill="url(#'+id+'s)" transform="rotate(-38 29 37)"/>'+
+      (fin==='matte'?'':'<path d="M63 44a26 26 0 0 1 3 14" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="50" r="1.6" fill="#fff" opacity=".6"/>')+
+      '</svg>';
     box.appendChild(d);
   });
 })();
