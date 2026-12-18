@@ -4,53 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бізнес у 2027: до чого готуватися? — реєстрація на ефір</title>
-<meta name="claude:search" content="Проста лендинг-сторінка з формою реєстрації на новорічний прямий ефір «Бізнес у 2027: до чого готуватися?» 21 грудня о 19:00 за Києвом. Показує тему, дату, трьох спікерів з фото та форму з ім'ям, email, телефоном і вибором сфери бізнесу. Світлий мінімалістичний стиль із синіми акцентами.">
+<meta name="claude:search" content="Новорічна лендинг-сторінка з формою реєстрації на прямий ефір «Бізнес у 2027: до чого готуватися?» 21 грудня о 19:00 за Києвом. Темно-синій святковий верх зі снігом і гірляндою, три спікери з фото, форма з ім'ям, email, телефоном і сферою бізнесу та кнопка додавання в Google Календар.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--blue:#1f6bff;--ink:#0d1b3d;--muted:#566079;--bg:#f6f5fb;--line:#dfe3ee}
+  :root{--blue:#1f6bff;--ink:#0d1b3d;--muted:#566079;--bg:#f3f6ff;--line:#dfe3ee;--gold:#ffd86b}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 56px}
-  .brands{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;margin-bottom:36px}
-  .brands .sep{width:1px;height:30px;background:var(--line)}
-  .brands .v{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#7a2a7e;letter-spacing:.5px;font-size:24px}
-  .brands .f span{color:var(--blue)}
-  .tag{display:inline-block;background:var(--blue);color:#fff;font-weight:600;letter-spacing:.12em;font-size:13px;padding:10px 16px;text-transform:uppercase}
-  h1{font-size:clamp(34px,7vw,52px);line-height:1.08;margin:22px 0 14px;font-weight:800;letter-spacing:-.02em}
-  h1 em{font-style:normal;color:var(--blue)}
-  .sub{font-size:18px;color:var(--muted);margin:0 0 26px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px;position:relative}
+
+  /* ---- hero ---- */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:0 0 54px;
+    background:radial-gradient(900px 400px at 85% -10%,rgba(80,140,255,.55),transparent 60%),
+               radial-gradient(700px 400px at -10% 110%,rgba(122,42,126,.45),transparent 60%),
+               linear-gradient(180deg,#0a1a45 0%,#10286b 100%)}
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .garland{height:34px;position:relative;margin-bottom:18px;
+    background:radial-gradient(closest-side,transparent 98%,rgba(255,255,255,.35) 100%) 0 -22px/60px 44px repeat-x}
+  .garland i{position:absolute;top:14px;width:11px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+    animation:tw 2.4s ease-in-out infinite;box-shadow:0 0 12px 3px currentColor}
+  @keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+  .brands{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;margin:6px 0 34px}
+  .brands .sep{width:1px;height:30px;background:rgba(255,255,255,.3)}
+  .brands .v{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f1c4f4;letter-spacing:.5px;font-size:24px}
+  .brands .f span{color:#7fb0ff}
+  .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;letter-spacing:.12em;font-size:13px;padding:10px 16px;text-transform:uppercase;border-radius:999px;backdrop-filter:blur(4px)}
+  h1{font-size:clamp(34px,7vw,54px);line-height:1.08;margin:22px 0 14px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 28px rgba(255,216,107,.45)}
+  .sub{font-size:18px;color:#cfdcff;margin:0 0 26px}
   .when{font-size:clamp(28px,6vw,40px);font-weight:800;margin:0}
-  .when i{color:var(--blue);font-style:normal;margin:0 6px}
-  .tz{color:var(--muted);margin:2px 0 30px}
+  .when i{color:var(--gold);font-style:normal;margin:0 6px}
+  .tz{color:#aebde6;margin:2px 0 0}
+
+  /* ---- content ---- */
+  main.wrap{padding-top:34px;padding-bottom:40px}
   .speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
-  .sp img{width:100%;max-width:140px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-bottom:10px}
+  .sp img{width:100%;max-width:140px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-bottom:10px;border:3px solid #fff;box-shadow:0 0 0 2px var(--blue),0 8px 20px rgba(31,107,255,.2)}
   .sp b{display:block;font-size:17px;font-weight:700;line-height:1.2}
   .sp span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
-  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 40px rgba(16,40,107,.12)}
   form h2{margin:0 0 16px;font-size:22px}
   label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
   input,select{width:100%;margin-top:6px;padding:13px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff}
   input:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
-  button{width:100%;margin-top:6px;padding:15px;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--blue);border:0;border-radius:10px;cursor:pointer}
-  button:hover{background:#1558d6}
+  button{width:100%;margin-top:6px;padding:15px;font:inherit;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#2a77ff,#1558d6);border:0;border-radius:10px;cursor:pointer;box-shadow:0 8px 20px rgba(31,107,255,.35)}
+  button:hover{filter:brightness(1.08)}
   .cal{display:inline-block;margin-top:8px;padding:13px 20px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
   .ok{display:none;text-align:center;padding:10px 0}
   .ok h2{color:var(--blue)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
   @media(max-width:520px){.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
+  @media(prefers-reduced-motion:reduce){.garland i{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brands"><div class="f">Frigat <span>NET</span></div><div class="sep"></div><div class="v">PROJEKT V</div></div>
+<header class="hero">
+  <canvas id="snow"></canvas>
+  <div class="garland" id="garland"></div>
+  <div class="wrap">
+    <div class="brands"><div class="f">Frigat <span>NET</span></div><div class="sep"></div><div class="v">PROJEKT V</div></div>
+    <div class="tag">🎄 Новорічний прямий ефір</div>
+    <h1>Бізнес у <em>2027</em>:<br>до чого готуватися?</h1>
+    <p class="sub">Маркетинг, продажі та автоматизація: на чому зосередитися бізнесу у 2027 році</p>
+    <p class="when">21 грудня<i>✦</i>19:00</p>
+    <p class="tz">за Києвом</p>
+  </div>
+</header>
 
-  <div class="tag">Новорічний прямий ефір</div>
-  <h1>Бізнес у <em>2027</em>:<br>до чого готуватися?</h1>
-  <p class="sub">Маркетинг, продажі та автоматизація: на чому зосередитися бізнесу у 2027 році</p>
-
-  <p class="when">21 грудня<i>•</i>19:00</p>
-  <p class="tz">за Києвом</p>
-
+<main class="wrap">
   <div class="speakers">
     <div class="sp"><img src="oleg.jpg" alt="Олег Кукелко"><div><b>Олег Кукелко</b><span>CEO Frigat NET</span></div></div>
     <div class="sp"><img src="vitalina.jpg" alt="Віталіна Боднарюк"><div><b>Віталіна Боднарюк</b><span>Експертка з B2B-маркетингу, Founder Projekt V</span></div></div>
@@ -59,7 +80,7 @@
 
   <form id="reg">
     <div id="fields">
-      <h2>Зареєструватися на ефір</h2>
+      <h2>🎁 Зареєструватися на ефір</h2>
       <label>Ім'я та прізвище<input id="name" name="name" required autocomplete="name"></label>
       <label>Email<input id="email" name="email" type="email" required autocomplete="email"></label>
       <label>Телефон / Telegram<input id="phone" name="phone" autocomplete="tel"></label>
@@ -85,10 +106,31 @@
       <p id="err" style="display:none;color:#c0392b;font-size:14px">Не вдалося відправити заявку. Спробуйте ще раз.</p>
       <button type="submit">Зареєструватися</button>
     </div>
-    <div class="ok" id="ok"><h2>Дякуємо за реєстрацію!</h2><p>Ми надіслали лист із підтвердженням і посиланням на ефір. Перевірте також «Спам». До зустрічі 21 грудня о 19:00!</p><a id="calBtn" class="cal" target="_blank" rel="noopener">Додати в Google Календар</a></div>
+    <div class="ok" id="ok"><h2>🎄 Дякуємо за реєстрацію!</h2><p>Ми надіслали лист із підтвердженням і посиланням на ефір. Перевірте також «Спам». До зустрічі 21 грудня о 19:00!</p><a id="calBtn" class="cal" target="_blank" rel="noopener">Додати в Google Календар</a></div>
   </form>
-</div>
+</main>
+<footer>Frigat NET × Projekt V · З наступаючим Новим роком! ✨</footer>
 
+<script>
+// Гірлянда
+(function(){
+  var g=document.getElementById('garland'),c=['#ff5c7a','#ffd86b','#5ce1a8','#6aa9ff','#d68bff'];
+  for(var x=14,i=0;x<2000;x+=60,i++){var b=document.createElement('i');b.style.left=x+'px';b.style.color=c[i%5];b.style.background=c[i%5];b.style.animationDelay=(i%5)*.4+'s';g.appendChild(b)}
+})();
+// Сніг
+(function(){
+  var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),f=[],W,H;
+  function size(){var r=cv.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}
+  size();addEventListener('resize',size);
+  var n=Math.min(90,Math.round(innerWidth/12));
+  for(var i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,v:Math.random()*.8+.3,d:Math.random()*6});
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw();return}
+  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.85)';
+    f.forEach(function(p){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.fill();
+      p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}})}
+  (function loop(){draw();requestAnimationFrame(loop)})();
+})();
+</script>
 <script>
   // Адреса веб-застосунку Google Apps Script (див. apps-script/README.md). Він створює лид у Бітрікс24
   // і надсилає лист із підтвердженням. Вебхук Бітрікса в код сторінки не потрапляє.
