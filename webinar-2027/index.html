@@ -30,14 +30,13 @@
 
   /* ---- hero ---- */
   .hero{padding:215px 0 40px}
-  .brands{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;margin:0 0 30px}
-  .brands .sep{width:1px;height:30px;background:rgba(255,255,255,.3)}
-  .brands .v{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f1c4f4;letter-spacing:.5px;font-size:24px}
-  .brands .f span{color:#7fb0ff}
+  .brands{display:flex;width:fit-content;max-width:100%;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:12px 24px;margin:0 0 30px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .brands img{display:block;height:34px;width:auto}
+  .brands .lp{height:28px}
+  .brands .sep{width:1px;height:30px;background:#d9deea}
   .tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600;letter-spacing:.12em;font-size:13px;padding:10px 16px;text-transform:uppercase;border-radius:999px}
   h1{font-size:clamp(34px,7vw,54px);line-height:1.08;margin:22px 0 14px;font-weight:800;letter-spacing:-.02em}
-  h1 em{font-style:normal;color:#ffc43a;-webkit-text-fill-color:#ffc43a;
-    text-shadow:0 0 1px rgba(255,200,90,.9),0 0 7px rgba(255,160,30,.45),0 0 16px rgba(255,130,0,.22)}
+  h1 em{font-style:normal;color:#fff}
   .sub{font-size:18px;color:#cfdcff;margin:0 0 26px}
   .when{font-size:clamp(28px,6vw,40px);font-weight:800;margin:0}
   .when i{color:var(--gold);font-style:normal;margin:0 6px}
@@ -60,7 +59,7 @@
   .ok{display:none;text-align:center;padding:10px 0}
   .ok h2{color:var(--blue)}
   footer{text-align:center;color:#9fb2e6;font-size:13px;padding-bottom:30px}
-  @media(max-width:520px){.hero{padding-top:185px}.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
+  @media(max-width:520px){.brands{gap:14px;padding:10px 16px}.brands img{height:26px}.brands .lp{height:21px}.hero{padding-top:185px}.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
   @media(prefers-reduced-motion:reduce){.bb{animation:none}}
 </style>
 </head>
@@ -69,7 +68,7 @@
 <div class="baubles" id="baubles"></div>
 <header class="hero">
   <div class="wrap">
-    <div class="brands"><div class="f">Frigat <span>NET</span></div><div class="sep"></div><div class="v">PROJEKT V</div></div>
+    <div class="brands"><img src="logo-frigat.png" alt="Frigat NET" class="lf"><div class="sep"></div><img src="logo-projekt.png" alt="Projekt V" class="lp"></div>
     <div class="tag">🎄 Новорічний прямий ефір</div>
     <h1>Бізнес у <em>2027</em>:<br>до чого готуватися?</h1>
     <p class="sub">Маркетинг, продажі та автоматизація: на чому зосередитися бізнесу у 2027 році</p>
