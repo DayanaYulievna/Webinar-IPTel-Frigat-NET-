@@ -10,25 +10,31 @@
 <style>
   :root{--blue:#1f6bff;--ink:#0d1b3d;--muted:#566079;--bg:#f3f6ff;--line:#dfe3ee;--gold:#ffd86b}
   *{box-sizing:border-box}
+  html{background:#14307d}
   body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
   .wrap{max-width:720px;margin:0 auto;padding:0 20px;position:relative}
 
+  /* ---- background ---- */
+  body{background:radial-gradient(900px 500px at 90% 0%,rgba(80,140,255,.45),transparent 60%),
+       radial-gradient(800px 500px at 0% 100%,rgba(122,42,126,.4),transparent 60%),
+       linear-gradient(180deg,#0a1a45 0%,#10286b 60%,#14307d 100%) fixed;color:#fff;min-height:100vh}
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .wrap,.baubles,footer{position:relative;z-index:1}
+
+  /* ---- baubles ---- */
+  .baubles{position:absolute;top:0;left:0;right:0;height:230px;z-index:1;pointer-events:none;overflow:hidden}
+  .bb{position:absolute;top:0;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+  .bb::before{content:"";position:absolute;left:50%;top:0;width:1px;height:var(--len);background:rgba(255,255,255,.45)}
+  .bb svg{position:absolute;left:50%;top:var(--len);width:var(--sz);height:calc(var(--sz)*1.12);margin-left:calc(var(--sz)/-2);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+  @keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+
   /* ---- hero ---- */
-  .hero{position:relative;overflow:hidden;color:#fff;padding:0 0 54px;
-    background:radial-gradient(900px 400px at 85% -10%,rgba(80,140,255,.55),transparent 60%),
-               radial-gradient(700px 400px at -10% 110%,rgba(122,42,126,.45),transparent 60%),
-               linear-gradient(180deg,#0a1a45 0%,#10286b 100%)}
-  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .garland{height:34px;position:relative;margin-bottom:18px;
-    background:radial-gradient(closest-side,transparent 98%,rgba(255,255,255,.35) 100%) 0 -22px/60px 44px repeat-x}
-  .garland i{position:absolute;top:14px;width:11px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
-    animation:tw 2.4s ease-in-out infinite;box-shadow:0 0 12px 3px currentColor}
-  @keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
-  .brands{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;margin:6px 0 34px}
+  .hero{padding:190px 0 40px}
+  .brands{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;margin:0 0 30px}
   .brands .sep{width:1px;height:30px;background:rgba(255,255,255,.3)}
   .brands .v{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f1c4f4;letter-spacing:.5px;font-size:24px}
   .brands .f span{color:#7fb0ff}
-  .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;letter-spacing:.12em;font-size:13px;padding:10px 16px;text-transform:uppercase;border-radius:999px;backdrop-filter:blur(4px)}
+  .tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600;letter-spacing:.12em;font-size:13px;padding:10px 16px;text-transform:uppercase;border-radius:999px}
   h1{font-size:clamp(34px,7vw,54px);line-height:1.08;margin:22px 0 14px;font-weight:800;letter-spacing:-.02em}
   h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 28px rgba(255,216,107,.45)}
   .sub{font-size:18px;color:#cfdcff;margin:0 0 26px}
@@ -37,12 +43,12 @@
   .tz{color:#aebde6;margin:2px 0 0}
 
   /* ---- content ---- */
-  main.wrap{padding-top:34px;padding-bottom:40px}
+  main.wrap{padding-top:10px;padding-bottom:40px}
   .speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
-  .sp img{width:100%;max-width:140px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-bottom:10px;border:3px solid #fff;box-shadow:0 0 0 2px var(--blue),0 8px 20px rgba(31,107,255,.2)}
+  .sp img{width:100%;max-width:140px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-bottom:10px;border:3px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.3)}
   .sp b{display:block;font-size:17px;font-weight:700;line-height:1.2}
-  .sp span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
-  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 40px rgba(16,40,107,.12)}
+  .sp span{display:block;font-size:13px;color:#b9c8f0;margin-top:4px}
+  form{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 40px rgba(16,40,107,.12)}
   form h2{margin:0 0 16px;font-size:22px}
   label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
   input,select{width:100%;margin-top:6px;padding:13px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -52,15 +58,15 @@
   .cal{display:inline-block;margin-top:8px;padding:13px 20px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
   .ok{display:none;text-align:center;padding:10px 0}
   .ok h2{color:var(--blue)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
-  @media(max-width:520px){.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
-  @media(prefers-reduced-motion:reduce){.garland i{animation:none}}
+  footer{text-align:center;color:#9fb2e6;font-size:13px;padding-bottom:30px}
+  @media(max-width:520px){.hero{padding-top:170px}.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
+  @media(prefers-reduced-motion:reduce){.bb{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
+<div class="baubles" id="baubles"></div>
 <header class="hero">
-  <canvas id="snow"></canvas>
-  <div class="garland" id="garland"></div>
   <div class="wrap">
     <div class="brands"><div class="f">Frigat <span>NET</span></div><div class="sep"></div><div class="v">PROJEKT V</div></div>
     <div class="tag">🎄 Новорічний прямий ефір</div>
@@ -112,22 +118,44 @@
 <footer>Frigat NET × Projekt V · З наступаючим Новим роком! ✨</footer>
 
 <script>
-// Гірлянда
+// Новорічні кульки з іконками про маркетинг та IT
 (function(){
-  var g=document.getElementById('garland'),c=['#ff5c7a','#ffd86b','#5ce1a8','#6aa9ff','#d68bff'];
-  for(var x=14,i=0;x<2000;x+=60,i++){var b=document.createElement('i');b.style.left=x+'px';b.style.color=c[i%5];b.style.background=c[i%5];b.style.animationDelay=(i%5)*.4+'s';g.appendChild(b)}
+  var I={
+    chart:'<polyline points="3,17 9,11 13,15 21,7"/><polyline points="15,7 21,7 21,13"/>',
+    code:'<polyline points="8,7 3,12 8,17"/><polyline points="16,7 21,12 16,17"/><line x1="14" y1="5" x2="10" y2="19"/>',
+    at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    mega:'<path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
+    bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    funnel:'<path d="M3 4h18l-7 8v7l-4 2v-9z"/>'
+  };
+  var items=[['#ff4d6d','chart',8,60,56],['#1f6bff','code',22,110,64],['#f5b82e','at',37,40,54],['#19b88a','target',53,95,60],
+             ['#8b5cf6','mega',68,55,58],['#ff7a45','funnel',82,115,62],['#2fb7e8','bolt',94,50,52]];
+  var box=document.getElementById('baubles'),narrow=innerWidth<520,n=0;
+  items.forEach(function(it,i){
+    if(narrow&&i%2===1)return;
+    var c=it[0],id='g'+(n++),sz=narrow?Math.round(it[4]*.85):it[4];
+    var d=document.createElement('div');d.className='bb';
+    d.style.left=it[2]+'%';d.style.setProperty('--len',it[3]+'px');d.style.setProperty('--sz',sz+'px');d.style.animationDelay=(-i*.8)+'s';
+    d.innerHTML='<svg viewBox="0 0 64 72"><defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".75"/></radialGradient></defs>'+
+      '<rect x="25" y="0" width="14" height="10" rx="2" fill="#e8c36a"/><rect x="22" y="8" width="20" height="5" rx="2" fill="#c99a2e"/>'+
+      '<circle cx="32" cy="42" r="28" fill="url(#'+id+')"/><circle cx="32" cy="42" r="28" fill="none" stroke="#000" stroke-opacity=".12"/>'+
+      '<g transform="translate(18 28) scale(1.17)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[it[1]]+'</g>'+
+      '<ellipse cx="22" cy="26" rx="6" ry="3.5" fill="#fff" fill-opacity=".45" transform="rotate(-35 22 26)"/></svg>';
+    box.appendChild(d);
+  });
 })();
 // Сніг
 (function(){
   var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),f=[],W,H;
-  function size(){var r=cv.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
   size();addEventListener('resize',size);
-  var n=Math.min(90,Math.round(innerWidth/12));
-  for(var i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,v:Math.random()*.8+.3,d:Math.random()*6});
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw();return}
-  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.85)';
+  var n=Math.min(70,Math.round(innerWidth/16));
+  for(var i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,v:Math.random()*.7+.3,d:Math.random()*6});
+  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.8)';
     f.forEach(function(p){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.fill();
       p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}})}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw();return}
   (function loop(){draw();requestAnimationFrame(loop)})();
 })();
 </script>
