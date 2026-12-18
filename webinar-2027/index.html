@@ -34,6 +34,7 @@
   input:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
   button{width:100%;margin-top:6px;padding:15px;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--blue);border:0;border-radius:10px;cursor:pointer}
   button:hover{background:#1558d6}
+  .cal{display:inline-block;margin-top:8px;padding:13px 20px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
   .ok{display:none;text-align:center;padding:10px 0}
   .ok h2{color:var(--blue)}
   @media(max-width:520px){.speakers{grid-template-columns:1fr;gap:20px}.sp{display:flex;gap:14px;align-items:center}.sp img{width:84px;margin:0}}
@@ -81,44 +82,41 @@
         </select>
       </label>
       <label id="otherWrap" style="display:none">Вкажіть вашу сферу<input id="industryOther" name="industryOther"></label>
+      <p id="err" style="display:none;color:#c0392b;font-size:14px">Не вдалося відправити заявку. Спробуйте ще раз.</p>
       <button type="submit">Зареєструватися</button>
     </div>
-    <div class="ok" id="ok"><h2>Дякуємо за реєстрацію!</h2><p>Посилання на ефір надійде на вашу пошту. До зустрічі 21 грудня о 19:00!</p></div>
+    <div class="ok" id="ok"><h2>Дякуємо за реєстрацію!</h2><p>Ми надіслали лист із підтвердженням і посиланням на ефір. Перевірте також «Спам». До зустрічі 21 грудня о 19:00!</p><a id="calBtn" class="cal" target="_blank" rel="noopener">Додати в Google Календар</a></div>
   </form>
 </div>
 
 <script>
-  // Бітрікс24: вхідний вебхук (Розробникам → Інше → Вхідний вебхук), права тільки на CRM.
-  // Формат: "https://ВАШ-ПОРТАЛ.bitrix24.ua/rest/1/КОД/"
-  const BITRIX_WEBHOOK = "";
-  const LEAD_TITLE = "Реєстрація на ефір «Бізнес у 2027»";
+  // Адреса веб-застосунку Google Apps Script (див. apps-script/README.md). Він створює лид у Бітрікс24
+  // і надсилає лист із підтвердженням. Вебхук Бітрікса в код сторінки не потрапляє.
+  const FORM_ENDPOINT = "";
+  const EVENT = {title: "Бізнес у 2027: до чого готуватися?", start: "20261221T170000Z", end: "20261221T180000Z"}; // 21.12, 19:00 Київ
+  const STREAM_URL = ""; // посилання на ефір (те саме, що в Code.gs)
+
   const form = document.getElementById('reg');
   const sel = document.getElementById('industry'), oth = document.getElementById('otherWrap'), othIn = document.getElementById('industryOther');
   const toggleOther = () => { const o = sel.value === 'other'; oth.style.display = o ? 'block' : 'none'; othIn.required = o; };
   sel.addEventListener('change', toggleOther);
   toggleOther();
+
+  const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(EVENT.title) +
+    "&dates=" + EVENT.start + "/" + EVENT.end + "&details=" + encodeURIComponent("Прямий ефір Frigat NET × Projekt V. " + STREAM_URL);
+  document.getElementById('calBtn').href = calUrl;
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
-    const industry = data.industry === 'other' ? ('Інше: ' + (data.industryOther || '')) : data.industry;
-    if (BITRIX_WEBHOOK) {
-      const p = new URLSearchParams({
-        'fields[TITLE]': LEAD_TITLE,
-        'fields[NAME]': data.name,
-        'fields[EMAIL][0][VALUE]': data.email,
-        'fields[EMAIL][0][VALUE_TYPE]': 'WORK',
-        'fields[PHONE][0][VALUE]': data.phone || '',
-        'fields[PHONE][0][VALUE_TYPE]': 'WORK',
-        'fields[SOURCE_ID]': 'WEB',
-        'fields[COMMENTS]': 'Сфера бізнесу: ' + industry,
-        'params[REGISTER_SONET_EVENT]': 'Y'
-      });
+    if (data.industry === 'other') data.industry = 'Інше: ' + (data.industryOther || '');
+    delete data.industryOther;
+    data.page = location.href;
+    if (FORM_ENDPOINT) {
       try {
-        const r = await fetch(BITRIX_WEBHOOK.replace(/\/?$/, '/') + 'crm.lead.add.json', {method: 'POST', body: p});
-        const j = await r.json();
-        if (!r.ok || j.error) throw new Error(j.error_description || r.status);
+        await fetch(FORM_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
       } catch (err) {
-        alert('Не вдалося відправити заявку. Спробуйте ще раз або напишіть нам.');
+        document.getElementById('err').style.display = 'block';
         return;
       }
     }
