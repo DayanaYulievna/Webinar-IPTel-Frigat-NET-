@@ -10,18 +10,18 @@
  *   BITRIX_ASSIGNED_ID  id відповідального (необов'язково)
  */
 
-// Посилання на прямий ефір. Вставте, коли буде готове, і зробіть нову версію розгортання.
-const STREAM_URL = "";
+// Посилання на прямий ефір.
+const STREAM_URL = "https://youtube.com/live/B1diMPwidWA";
 
 const EVENT_TITLE = "Бізнес у 2027: до чого готуватися?";
 const EVENT_START = "20261221T170000Z"; // 21.12.2026, 19:00 за Києвом (UTC+2)
-const EVENT_END   = "20261221T180000Z"; // тривалість 1 година; змініть за потреби
+const EVENT_END   = "20261221T175000Z"; // тривалість ~50 хвилин
 const SENDER_NAME = "Frigat NET";
 const LEAD_TITLE  = "Реєстрація на ефір «Бізнес у 2027»";
 const NOTIFY_EMAIL = ""; // куди дублювати нові реєстрації (необов'язково)
 
 const SHEET_NAME = "Реєстрації 2027";
-const HEADERS = ["Час", "Ім'я", "Email", "Телефон", "Сфера бізнесу", "Сторінка", "Bitrix24", "Лист"];
+const HEADERS = ["Час", "Ім'я", "Email", "Телефон", "Сфера бізнесу", "Сторінка", "Bitrix24", "Лист", "Нагадування"];
 
 function doPost(e) {
   try {
@@ -34,7 +34,7 @@ function doPost(e) {
     lock.waitLock(20000);
     let row;
     try {
-      sh.appendRow([new Date(), name, email, "'" + clean(d.phone), clean(d.industry), clean(d.page), "", ""]);
+      sh.appendRow([new Date(), name, email, "'" + clean(d.phone), clean(d.industry), clean(d.page), "", "", ""]);
       row = sh.getLastRow();
     } finally { lock.releaseLock(); }
 
@@ -128,18 +128,39 @@ function buildIcs() {
     "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
 }
 
-/* ---------- Нагадування (запустіть вручну один раз, коли готове посилання) ---------- */
-// Розсилка всім зареєстрованим із посиланням на ефір. Запускається вручну: Виконати → remindAll.
-function remindAll() {
-  const rows = getSheet().getDataRange().getValues().slice(1);
-  rows.forEach(function (r) {
-    if (!r[2]) return;
-    MailApp.sendEmail({
-      to: r[2], name: SENDER_NAME,
-      subject: "Сьогодні о 19:00 ефір «" + EVENT_TITLE + "»",
-      htmlBody: "<p>Нагадуємо: сьогодні о 19:00 за Києвом.</p><p>Посилання: <a href=\"" + esc(STREAM_URL) + "\">" + esc(STREAM_URL) + "</a></p>"
-    });
+/* ---------- Автоматичне нагадування ---------- */
+// Час нагадування: 21.12.2026, 18:00 за Києвом (за годину до ефіру) = 16:00 UTC.
+const REMIND_AT = new Date("2026-12-21T16:00:00Z");
+
+// ЗАПУСТІТЬ ОДИН РАЗ вручну (Виконати → setup): створює таймер, який сам надішле нагадування всім зареєстрованим.
+function setup() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === "remindAll") ScriptApp.deleteTrigger(t);
   });
+  ScriptApp.newTrigger("remindAll").timeBased().at(REMIND_AT).create();
+}
+
+// Надсилає нагадування всім, кому його ще не надсилали. Можна запустити і вручну.
+function remindAll() {
+  const sh = getSheet();
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const email = rows[i][2];
+    if (!email || rows[i][8]) continue;
+    try {
+      MailApp.sendEmail({
+        to: email, name: SENDER_NAME,
+        subject: "Ефір починається о 19:00: " + EVENT_TITLE,
+        htmlBody: '<div style="font-family:Arial,sans-serif;max-width:560px;color:#0d1b3d;line-height:1.5">' +
+          "<h2>Сьогодні о 19:00 за Києвом</h2><p>Нагадуємо про прямий ефір «" + esc(EVENT_TITLE) + "».</p>" +
+          '<p><a href="' + esc(STREAM_URL) + '" style="display:inline-block;background:#1f6bff;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Приєднатися до ефіру</a></p>' +
+          "<p>Або скопіюйте посилання: " + esc(STREAM_URL) + "</p></div>"
+      });
+      sh.getRange(i + 1, 9).setValue(new Date());
+    } catch (err) {
+      sh.getRange(i + 1, 9).setValue("помилка: " + String(err).slice(0, 80));
+    }
+  }
 }
 
 /* ---------- Допоміжне ---------- */
